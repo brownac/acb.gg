@@ -7,24 +7,25 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [20.x.x]
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
-      - name: Install Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/checkout@v4
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: ${{ matrix.node-version }}
-      - name: Install packages and build artifacts
-        run: |
-          yarn
-          yarn build
+          bun-version: 1.4.5
+      - name: Install packages
+        run: bun install --frozen-lockfile
+        env:
+          CI: true
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Build artifacts
+        run: bun run build
         env:
           CI: true
       - name: Upload artifacts
-        uses: actions/upload-artifact@master
+        uses: actions/upload-artifact@v4
         with:
           name: build
           path: build
@@ -34,9 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@master
+        uses: actions/checkout@v4
       - name: Download artifacts
-        uses: actions/download-artifact@master
+        uses: actions/download-artifact@v4
         with:
           name: build
           path: build

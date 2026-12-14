@@ -1,9 +1,10 @@
-import { h } from "preact";
-import Router from "preact-router";
-import "antd/dist/reset.css";
-import "../public/dark-theme.css";
+import { h } from 'preact';
+import Router from 'preact-router';
+import 'antd/dist/reset.css';
+import '../public/dark-theme.css';
 
-import Home from "../routes/home";
+import Home from '../routes/home';
+import NotFound from '../routes/404';
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
       </div>
       <Router>
         <Home path="/" />
+        <NotFound default />
       </Router>
     </div>
   );

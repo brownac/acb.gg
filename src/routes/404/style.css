@@ -1,0 +1,14 @@
+.notFound {
+	min-height: 100%;
+	width: 100%;
+}
+
+.content {
+	margin-top: 64px;
+	text-align: center;
+}
+
+.code {
+	font-size: 4rem;
+	margin: 0;
+}
