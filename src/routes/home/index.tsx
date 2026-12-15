@@ -20,6 +20,7 @@ const Home = (_props: RoutableProps) => (
         </a>{" "}
         or <a href={URLS.SOCIALS.email}>contact me via email.</a>
       </p>
+      <p>I also <a href="https://blog.acb.gg" target="_blank">write</a> things sometimes.</p>
     </div>
     <Socials />
   </div>
